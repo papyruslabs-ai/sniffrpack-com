@@ -2,12 +2,13 @@
 import Layout from "../layouts/Layout.astro";
 
 const effective = "May 24, 2026";
-const updated = "May 28, 2026";
+const updated = "December 23, 2026";
 
 const subprocessors = [
   ["Supabase", "Database hosting (PostgreSQL)", "Stores your account, dogs, walks, messages, and so on"],
   ["Cloudflare", "Image hosting (Cloudflare Images), serverless functions (Workers)", "Hosts dog photos, runs AI captioning and transcription"],
   ["Replicate", "AI model hosting", "Runs the models that caption photos and extract events from walk-report audio"],
+  ["Anthropic", "App fix requests sent by business admins", "Claude reads the text of each request to help us look into it"],
   ["Stripe", "Payment processing (Stripe Connect)", "Processes all payments; stores card data per PCI-DSS"],
   ["Render", "Backend hosting", "Runs the Sniffr API"],
   ["Apple Push Notification service (APNs)", "iOS push delivery", "Delivers notifications to iPhone users"],
@@ -113,18 +114,22 @@ const subprocessors = [
           walker, and your dog walker&rsquo;s business.
         </p>
 
-        <h3 class="font-display text-xl font-semibold mt-8">Audio recordings (walkers only)</h3>
+        <h3 class="font-display text-xl font-semibold mt-8">Audio recordings (walkers and business admins)</h3>
         <p class="mt-3 text-lg text-[var(--color-muted)] leading-relaxed">
           When walkers dictate a walk report, the audio is recorded, transmitted securely
           to our transcription service, converted to text, and then the audio is discarded.
           We retain only the text transcript. We do not store the audio file beyond the
           transcription step.
         </p>
+        <p class="mt-3 text-lg text-[var(--color-muted)] leading-relaxed">
+          Business admins can also record a request to fix something in the app. The audio
+          is handled the same way. We keep the text they choose to send.
+        </p>
 
         <h3 class="font-display text-xl font-semibold mt-8">Camera and microphone</h3>
         <p class="mt-3 text-lg text-[var(--color-muted)] leading-relaxed">
           The mobile app uses your camera (to photograph dogs and walk activity) and
-          microphone (for walk-report dictation). Access is granted by you at the OS level
+          microphone (for dictating walk reports and app fix requests). Access is granted by you at the OS level
           when first requested; you can revoke it anytime in your device settings.
         </p>
 
@@ -217,7 +222,7 @@ const subprocessors = [
         <ul class="mt-4 space-y-3 text-lg leading-relaxed text-[var(--color-muted)]">
           <li class="flex gap-3"><span class="text-[var(--color-accent)]">&middot;</span> Active accounts: kept while you have an active account with your dog walker&rsquo;s business.</li>
           <li class="flex gap-3"><span class="text-[var(--color-accent)]">&middot;</span> Inactive accounts: when your business leaves Sniffr, they take their customer data with them; deleted accounts are removed within 30 days.</li>
-          <li class="flex gap-3"><span class="text-[var(--color-accent)]">&middot;</span> Walk audio: discarded as soon as it&rsquo;s transcribed (typically seconds).</li>
+          <li class="flex gap-3"><span class="text-[var(--color-accent)]">&middot;</span> Audio recordings: discarded as soon as it&rsquo;s transcribed (typically seconds).</li>
           <li class="flex gap-3"><span class="text-[var(--color-accent)]">&middot;</span> Photos: kept while your account is active; deleted with your account.</li>
           <li class="flex gap-3"><span class="text-[var(--color-accent)]">&middot;</span> Payment records: retained 7 years for financial recordkeeping.</li>
           <li class="flex gap-3"><span class="text-[var(--color-accent)]">&middot;</span> Backups: rolling 90-day; deleted data is purged from backups within 90 days.</li>
