@@ -145,13 +145,35 @@ const subprocessors = [
           In the app, a walk&rsquo;s video can be seen by the owners of the dogs on that walk,
           the walker who took it, other walkers assigned to those dogs, and your dog
           walker&rsquo;s business. Videos are
-          hosted by Cloudflare Stream, each at a long web address that isn&rsquo;t published
-          or listed anywhere. Anyone who is given that address can play the video without
-          signing in.
+          hosted by Cloudflare Stream and are private: the web address the app plays one from
+          stops working within 24 hours. An owner can also show a walk&rsquo;s video to people
+          outside the app with a <a href="#family-links" class="underline decoration-[var(--color-rule)] hover:text-[var(--color-accent)] hover:decoration-[var(--color-accent)]">family link</a>.
         </p>
         <p class="mt-3 text-lg text-[var(--color-muted)] leading-relaxed">
           To have a video deleted, ask your dog walker&rsquo;s business. If you don&rsquo;t want
           videos taken of your dog or home, tell them that too.
+        </p>
+
+        <h3 class="font-display text-xl font-semibold mt-8" id="family-links">Family links</h3>
+        <p class="mt-3 text-lg text-[var(--color-muted)] leading-relaxed">
+          Dog owners will soon be able to make a link to one of their finished walks and send
+          it to anyone they choose. We&rsquo;ll tell you in the app and by email before that
+          starts. Nothing is shared this way unless an owner makes a link.
+        </p>
+        <p class="mt-3 text-lg text-[var(--color-muted)] leading-relaxed">
+          Anyone who has the link can open it without an account. The page shows the
+          owner&rsquo;s dog by name, the date and length of the walk, the photos and video that
+          dog is in, the walker&rsquo;s note, and the name of the dog walker&rsquo;s business. Photos and
+          videos can include other dogs and people from the walk. We don&rsquo;t add the
+          owner&rsquo;s name, the walker&rsquo;s name or an address, but a note or caption is shown
+          as it was written.
+        </p>
+        <p class="mt-3 text-lg text-[var(--color-muted)] leading-relaxed">
+          A link works until the owner turns it off in the app. The page then stops opening. A
+          video someone already has open can keep playing for up to two hours, a photo&rsquo;s
+          own web address keeps working for anyone who copied it, and we can&rsquo;t take back
+          copies people saved. If you don&rsquo;t want your dog in photos that other owners can
+          share, tell your dog walker&rsquo;s business.
         </p>
 
         <h3 class="font-display text-xl font-semibold mt-8">Payment information</h3>
@@ -229,7 +251,7 @@ const subprocessors = [
         </div>
         <p class="mt-6 text-lg text-[var(--color-muted)] leading-relaxed">
           Beyond those, data goes only to your dog walker&rsquo;s business (the controller
-          of your data), to you (you can view your own data in the app), and to law
+          of your data), to you (you can view your own data in the app), to anyone you send a family link to, and to law
           enforcement if legally required (we&rsquo;ll tell you unless prohibited). We do
           not sell data or share it with advertisers, data brokers, or marketing partners.
         </p>
